@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Английский язык от Валерия Киптенко</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Dancing+Script:wght@600;700&family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy: #2B3270;
+      --navy-dark: #1a2060;
+      --navy-light: #363d82;
+      --red: #E8192C;
+      --red-dark: #c71424;
+      --white: #ffffff;
+      --bg-light: #f7f8fc;
+      --text: #2a2d3e;
+      --text-muted: #6b7280;
+      --border: #e5e8f0;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 8px rgba(43,50,112,0.07);
+      --shadow-md: 0 8px 32px rgba(43,50,112,0.12);
+      --shadow-lg: 0 20px 60px rgba(43,50,112,0.18);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ═══════════════ NAV ═══════════════ */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0 64px;
+      height: 68px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(27, 32, 96, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      transition: background 0.3s;
+    }
+
+    .nav-logo {
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-logo span { color: var(--red); }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0; right: 0;
+      height: 2px;
+      background: var(--red);
+      transform: scaleX(0);
+      transition: transform 0.2s;
+      border-radius: 2px;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    /* ═══════════════ HERO ═══════════════ */
+    .hero-viewport {
+      height: 100vh;
+      min-height: 640px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero {
+      background: transparent;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 110px 64px 70px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-parallax-bg {
+      position: absolute;
+      top: -40%;
+      left: 0; right: 0;
+      bottom: -40%;
+      background-image: url('london_1.jpg');
+      background-size: cover;
+      background-position: center center;
+      will-change: transform;
+      z-index: 0;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(135deg, rgba(26,32,96,0.85) 0%, rgba(43,50,112,0.78) 45%, rgba(54,61,130,0.72) 100%),
+        radial-gradient(ellipse 55% 70% at 15% 60%, rgba(232,25,44,0.10) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 50% at 85% 20%, rgba(255,255,255,0.04) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; left: 0; right: 0;
+      height: 60px;
+      background: linear-gradient(to bottom right, transparent 49%, var(--bg-light) 50%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero-left {
+      flex: 1;
+      max-width: 580px;
+      z-index: 2;
+      padding-right: 48px;
+    }
+
+    .hero-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 76px;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 0.95;
+      letter-spacing: -2px;
+      margin-bottom: 4px;
+    }
+
+    .hero-title span {
+      color: var(--red);
+      display: block;
+    }
+
+    .hero-subtitle {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 26px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.65);
+      letter-spacing: 0px;
+      margin-bottom: 40px;
+    }
+
+    .hero-quote {
+      position: relative;
+      padding: 20px 24px 20px 48px;
+      margin-bottom: 48px;
+      max-width: 490px;
+      background: rgba(255,255,255,0.06);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .hero-quote-mark {
+      font-family: 'Dancing Script', cursive;
+      font-size: 68px;
+      color: var(--red);
+      line-height: 1;
+      position: absolute;
+      left: 12px;
+      top: 6px;
+      opacity: 0.9;
+    }
+
+    .hero-quote-text {
+      font-family: 'Dancing Script', cursive;
+      font-size: 27px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.92);
+      line-height: 1.55;
+    }
+
+    .hero-quote-close {
+      font-family: 'Dancing Script', cursive;
+      font-size: 27px;
+      color: var(--red);
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-badge {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px 12px 14px;
+      border-radius: var(--radius-sm);
+      transition: background 0.2s;
+    }
+
+    .hero-badge:hover { background: rgba(255,255,255,0.16); }
+
+    .badge-arrow {
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 11px 0 11px 18px;
+      border-color: transparent transparent transparent var(--red);
+      flex-shrink: 0;
+    }
+
+    .badge-text {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.92);
+      line-height: 1.4;
+    }
+
+    /* Person photo */
+    .hero-photo-wrap {
+      position: relative;
+      width: 380px;
+      height: 100%;
+      min-height: 440px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 2;
+    }
+
+    .hero-red-circle {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f03045, var(--red-dark));
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 0 16px rgba(232,25,44,0.12), 0 0 0 32px rgba(232,25,44,0.06);
+    }
+
+    .hero-person {
+      position: relative;
+      z-index: 1;
+      height: 440px;
+      width: auto;
+      filter: drop-shadow(0 8px 24px rgba(0,0,0,0.3));
+    }
+
+    /* ═══════════════ STATS BAR ═══════════════ */
+    .stats-bar {
+      background: var(--navy-dark);
+      display: flex;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-item {
+      flex: 1;
+      text-align: center;
+      padding: 32px 16px;
+      border-right: 1px solid rgba(255,255,255,0.07);
+      position: relative;
+      transition: background 0.2s;
+    }
+
+    .stat-item:hover { background: rgba(255,255,255,0.03); }
+    .stat-item:last-child { border-right: none; }
+
+    .stat-number {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 38px;
+      font-weight: 900;
+      color: var(--red);
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.5);
+      margin-top: 7px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* ═══════════════ SHARED SECTION ═══════════════ */
+    .section {
+      padding: 96px 64px;
+    }
+
+    .section-header {
+      margin-bottom: 52px;
+    }
+
+    .section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2.5px;
+      color: var(--red);
+      margin-bottom: 12px;
+    }
+
+    .section-label::before {
+      content: '';
+      display: inline-block;
+      width: 20px;
+      height: 2px;
+      background: var(--red);
+      border-radius: 2px;
+    }
+
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+    }
+
+    .section-title::after {
+      content: '';
+      display: block;
+      width: 48px;
+      height: 4px;
+      background: linear-gradient(to right, var(--red), rgba(232,25,44,0.3));
+      margin-top: 18px;
+      border-radius: 2px;
+    }
+
+    .section-desc {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      max-width: 660px;
+      margin-top: 22px;
+    }
+
+    /* ═══════════════ ABOUT ═══════════════ */
+    .about-section { background: var(--white); }
+
+    .about-grid {
+      display: block;
+    }
+
+    .about-icon {
+      width: 190px;
+      height: auto;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+    }
+
+    .about-text p {
+      font-size: 15px;
+      line-height: 1.9;
+      color: #4a4f6a;
+      margin-bottom: 18px;
+    }
+
+    .about-text strong { color: var(--navy); font-weight: 700; }
+
+    .about-principles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 40px;
+    }
+
+    .principle {
+      background: var(--bg-light);
+      border-radius: var(--radius-md);
+      padding: 24px 20px;
+      border-top: 3px solid var(--red);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+
+    .principle:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+
+    .principle h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+
+    .principle p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ═══════════════ METHOD ═══════════════ */
+    .method-section { background: var(--bg-light); }
+
+    .method-layout {
+      display: grid;
+      grid-template-columns: 1fr 200px;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .method-name {
+      display: inline-flex;
+      align-items: center;
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      padding: 9px 18px;
+      border-radius: 100px;
+      margin-bottom: 32px;
+    }
+
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .pillar {
+      background: var(--white);
+      padding: 28px 24px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+
+    .pillar:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+
+    .pillar::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(to right, var(--red), rgba(232,25,44,0.3));
+    }
+
+    .pillar-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 52px;
+      font-weight: 900;
+      color: var(--navy);
+      opacity: 0.06;
+      line-height: 1;
+      position: absolute;
+      top: 8px; right: 14px;
+    }
+
+    .pillar h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 10px;
+    }
+
+    .pillar p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .method-icon {
+      width: 190px;
+      justify-self: center;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* ═══════════════ COURSES ═══════════════ */
+    .courses-section { background: var(--white); }
+
+    .courses-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 52px;
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .course-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .course-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: transparent;
+    }
+
+    .course-card.featured {
+      border-color: var(--red);
+      box-shadow: 0 0 0 1px var(--red), var(--shadow-sm);
+    }
+
+    .course-card.featured:hover {
+      box-shadow: 0 0 0 1px var(--red), var(--shadow-lg);
+    }
+
+    .course-img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .course-body {
+      padding: 28px 24px 30px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .course-tag {
+      display: inline-flex;
+      align-items: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 4px 12px;
+      margin-bottom: 14px;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 100px;
+      width: fit-content;
+    }
+
+    .course-tag.hot {
+      background: linear-gradient(135deg, var(--red), #ff4d5e);
+    }
+
+    .course-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+      line-height: 1.2;
+      letter-spacing: -0.3px;
+    }
+
+    .course-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .course-list {
+      list-style: none;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .course-list li {
+      font-size: 13px;
+      color: #4a4f6a;
+      padding: 8px 0 8px 22px;
+      border-bottom: 1px solid var(--bg-light);
+      position: relative;
+      line-height: 1.45;
+    }
+
+    .course-list li::before {
+      content: '▶';
+      color: var(--red);
+      font-size: 7px;
+      position: absolute;
+      left: 0;
+      top: 11px;
+    }
+
+    .course-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 22px;
+      padding: 12px 14px;
+      background: var(--bg-light);
+      border-radius: var(--radius-sm);
+    }
+
+    .course-note.accent {
+      background: #fff3f4;
+      color: var(--red);
+      font-weight: 600;
+    }
+
+    .btn {
+      display: inline-block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 14px 28px;
+      cursor: pointer;
+      border: none;
+      text-decoration: none;
+      text-align: center;
+      border-radius: var(--radius-sm);
+      transition: background 0.2s, color 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-red {
+      background: linear-gradient(135deg, var(--red), #f03045);
+      color: var(--white);
+      box-shadow: 0 4px 16px rgba(232,25,44,0.35);
+    }
+
+    .btn-red:hover {
+      background: linear-gradient(135deg, var(--red-dark), var(--red));
+      box-shadow: 0 6px 24px rgba(232,25,44,0.45);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--red);
+      border: 2px solid var(--red);
+    }
+
+    .btn-outline:hover {
+      background: var(--red);
+      color: var(--white);
+      box-shadow: 0 4px 16px rgba(232,25,44,0.3);
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--red);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-white:hover {
+      background: #f8f9ff;
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-full { display: block; width: 100%; }
+
+    /* ═══════════════ COACHING ═══════════════ */
+    .coaching-section {
+      background: linear-gradient(135deg, #1a2060 0%, var(--navy) 60%, #363d82 100%);
+      padding: 96px 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .coaching-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 80% at 90% 50%, rgba(232,25,44,0.07) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .coaching-section .section-title { color: var(--white); }
+    .coaching-section .section-title::after {
+      background: linear-gradient(to right, var(--red), rgba(232,25,44,0.3));
+    }
+
+    .coaching-section .section-desc { color: rgba(255,255,255,0.68); }
+
+    .coaching-layout {
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 72px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .coaching-list {
+      list-style: none;
+      margin: 28px 0;
+    }
+
+    .coaching-list li {
+      padding: 14px 0 14px 28px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      font-size: 15px;
+      color: rgba(255,255,255,0.82);
+      position: relative;
+      line-height: 1.55;
+    }
+
+    .coaching-list li::before {
+      content: '▶';
+      color: var(--red);
+      font-size: 8px;
+      position: absolute;
+      left: 0;
+      top: 19px;
+    }
+
+    .coaching-note {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-left: 4px solid var(--red);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 18px 22px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .coaching-img {
+      width: 100%;
+      max-width: 320px;
+      border-radius: var(--radius-lg);
+      display: block;
+      margin: 0 auto;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .coaching-formats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .format-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      text-align: center;
+      transition: background 0.2s;
+    }
+
+    .format-card:hover { background: rgba(255,255,255,0.12); }
+
+    .format-card h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .format-card p {
+      font-size: 12px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.55;
+    }
+
+    /* ═══════════════ REVIEWS ═══════════════ */
+    .reviews-section { background: var(--bg-light); }
+
+    .reviews-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 52px;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .review-card {
+      background: var(--white);
+      padding: 32px 28px 28px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      border: 1.5px solid var(--border);
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+
+    .review-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+
+    .review-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(to right, var(--red), rgba(232,25,44,0.25));
+      border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    }
+
+    .review-quote-icon {
+      font-family: 'Dancing Script', cursive;
+      font-size: 80px;
+      color: var(--red);
+      opacity: 0.08;
+      position: absolute;
+      top: 8px;
+      left: 16px;
+      line-height: 1;
+    }
+
+    .review-text {
+      font-size: 14px;
+      font-style: italic;
+      color: #4a4f6a;
+      line-height: 1.8;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .review-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+
+    .review-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(43,50,112,0.2);
+    }
+
+    .review-name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--navy);
+    }
+
+    .review-meta {
+      font-size: 11px;
+      color: #aab0c4;
+      margin-top: 2px;
+    }
+
+    .review-stars {
+      color: #f59e0b;
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-top: 4px;
+    }
+
+    /* ═══════════════ SUBSCRIBE / CTA ═══════════════ */
+    .cta-section {
+      background: linear-gradient(135deg, #c71424 0%, var(--red) 50%, #f03045 100%);
+      padding: 96px 64px 56px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(255,255,255,0.06) 0%, transparent 50%),
+        radial-gradient(circle at 80% 50%, rgba(0,0,0,0.06) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .cta-section h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 42px;
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 18px;
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-section > p {
+      font-size: 17px;
+      color: rgba(255,255,255,0.85);
+      max-width: 540px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-form {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      max-width: 400px;
+      background: rgba(255,255,255,0.13);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.22);
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-input {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 14px;
+      font-family: 'Open Sans', sans-serif;
+      border: none;
+      outline: none;
+      color: var(--text);
+      background: rgba(255,255,255,0.92);
+      border-radius: var(--radius-sm);
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+
+    .cta-input:focus {
+      background: #fff;
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.5);
+    }
+
+    .cta-input::placeholder { color: #b0b8cc; }
+
+    .cta-btn {
+      background: linear-gradient(135deg, var(--navy-dark), #252e80);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      padding: 16px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+      border-radius: var(--radius-sm);
+      width: 100%;
+      margin-top: 6px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    }
+
+    .cta-btn:hover {
+      background: linear-gradient(135deg, #0f1644, var(--navy-dark));
+      box-shadow: 0 6px 28px rgba(0,0,0,0.35);
+      transform: translateY(-1px);
+    }
+
+    .cta-note {
+      font-size: 10px;
+      color: rgba(255,255,255,0.45);
+      margin-top: auto;
+      padding-top: 40px;
+      position: relative;
+      z-index: 1;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    /* ═══════════════ FOOTER ═══════════════ */
+    footer {
+      background: #0d1240;
+      padding: 52px 64px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .footer-brand .footer-logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .footer-brand .footer-logo span { color: var(--red); }
+
+    .footer-tagline {
+      font-size: 13px;
+      color: rgba(255,255,255,0.38);
+      line-height: 1.6;
+      max-width: 230px;
+    }
+
+    .footer-col h5 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 18px;
+    }
+
+    .footer-col a, .footer-col p {
+      display: block;
+      font-size: 13px;
+      color: rgba(255,255,255,0.58);
+      text-decoration: none;
+      margin-bottom: 10px;
+      transition: color 0.2s;
+    }
+
+    .footer-col a:hover { color: rgba(255,255,255,0.9); }
+
+    .footer-copy {
+      font-size: 12px;
+      color: rgba(255,255,255,0.25);
+      align-self: flex-end;
+    }
+
+    /* ═══════════════ BURGER BUTTON ═══════════════ */
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px 4px;
+      background: none;
+      border: none;
+      z-index: 101;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+      transform-origin: center;
+    }
+
+    .nav-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-toggle.active span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .nav-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ═══════════════ TABLET 1024px ═══════════════ */
+    @media (max-width: 1024px) {
+      .nav { padding: 0 40px; }
+      .hero { padding: 100px 40px 60px; }
+      .hero-title { font-size: 62px; }
+      .section { padding: 72px 40px; }
+      .coaching-section, .cta-section { padding: 72px 40px; }
+      footer { padding: 48px 40px; }
+      .courses-grid { gap: 18px; }
+      .coaching-layout { gap: 48px; }
+    }
+
+    /* ═══════════════ MOBILE 860px ═══════════════ */
+    @media (max-width: 860px) {
+
+      /* — Nav — */
+      .nav-toggle { display: flex; }
+
+      .nav-links {
+        position: fixed;
+        top: 68px; left: 0; right: 0;
+        background: rgba(15, 20, 70, 0.97);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 0 20px;
+        transform: translateY(-110%);
+        opacity: 0;
+        transition: transform 0.3s ease, opacity 0.25s ease;
+        pointer-events: none;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+      }
+
+      .nav-links.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: all;
+      }
+
+      .nav-links li { border-bottom: 1px solid rgba(255,255,255,0.06); }
+
+      .nav-links a {
+        display: block;
+        padding: 15px 40px;
+        font-size: 15px;
+      }
+
+      .nav-links a::after { display: none; }
+
+      /* — Hero — */
+      .hero-viewport { height: auto; min-height: 0; }
+
+      .hero {
+        flex-direction: column-reverse;
+        padding: 96px 32px 56px;
+        min-height: auto;
+        text-align: center;
+        gap: 32px;
+      }
+
+      .hero::after { display: none; }
+
+      .hero-left {
+        max-width: 100%;
+        padding-right: 0;
+      }
+
+      .hero-title { font-size: 50px; letter-spacing: -1px; }
+      .hero-subtitle { font-size: 20px; margin-bottom: 28px; }
+
+      .hero-quote {
+        max-width: 100%;
+        margin-bottom: 32px;
+        text-align: left;
+      }
+
+      .hero-badges { flex-direction: column; align-items: center; }
+      .hero-badge { width: 100%; max-width: 320px; }
+
+      .hero-photo-wrap {
+        width: 280px;
+        min-height: 310px;
+      }
+
+      .hero-red-circle {
+        width: 240px;
+        height: 240px;
+        bottom: 15px;
+        box-shadow: 0 0 0 12px rgba(232,25,44,0.1), 0 0 0 24px rgba(232,25,44,0.05);
+      }
+
+      .hero-person { height: 310px; }
+
+      /* — Stats — */
+      .stats-bar { flex-wrap: wrap; }
+
+      .stat-item {
+        flex: 1 1 50%;
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,0.07);
+      }
+
+      .stat-item:nth-child(odd) { border-right: 1px solid rgba(255,255,255,0.07); }
+      .stat-item:nth-last-child(-n+2) { border-bottom: none; }
+
+      /* — About — */
+      .about-grid { display: block; }
+      .about-principles { grid-template-columns: 1fr 1fr; }
+
+      /* — Method — */
+      .method-layout { grid-template-columns: 1fr; gap: 36px; }
+      .method-icon { display: none; }
+      .pillars { grid-template-columns: 1fr 1fr; }
+
+      /* — Courses — */
+      .courses-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .courses-header > img { display: none; }
+      .courses-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+
+      /* — Coaching — */
+      .coaching-layout { grid-template-columns: 1fr; gap: 36px; }
+      .coaching-layout > div:last-child { display: none; }
+      .coaching-formats { grid-template-columns: 1fr 1fr; }
+
+      /* — Reviews — */
+      .reviews-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .reviews-header > img { display: none; }
+      .reviews-grid { grid-template-columns: 1fr; max-width: 480px; margin: 0 auto; }
+
+      /* — CTA — */
+      .cta-section h2 { font-size: 32px; }
+      .cta-form { max-width: 100%; padding: 24px; }
+      .cta-note { white-space: normal; }
+
+      /* — Footer — */
+      footer {
+        flex-direction: column;
+        padding: 48px 32px 36px;
+        gap: 32px;
+      }
+      .footer-copy { align-self: flex-start; margin-top: 8px; }
+    }
+
+    /* ═══════════════ SMALL MOBILE 480px ═══════════════ */
+    @media (max-width: 480px) {
+      .nav { padding: 0 20px; }
+      .nav-links a { padding: 14px 24px; }
+
+      .hero { padding: 88px 20px 48px; gap: 24px; }
+      .hero-title { font-size: 38px; letter-spacing: -0.5px; }
+      .hero-subtitle { font-size: 17px; }
+      .hero-quote { padding: 16px 16px 16px 40px; }
+      .hero-quote-text { font-size: 23px; }
+      .hero-quote-mark { font-size: 56px; }
+      .hero-photo-wrap { width: 240px; min-height: 270px; }
+      .hero-red-circle { width: 200px; height: 200px; }
+      .hero-person { height: 270px; }
+      .hero-badge { padding: 10px 14px 10px 12px; }
+
+      .section { padding: 56px 20px; }
+      .coaching-section, .cta-section { padding: 56px 20px; }
+      footer { padding: 40px 20px 32px; }
+
+      .section-title { font-size: 30px; }
+      .about-principles { grid-template-columns: 1fr; }
+      .pillars { grid-template-columns: 1fr; }
+      .coaching-formats { grid-template-columns: 1fr; gap: 10px; }
+
+      .cta-section h2 { font-size: 26px; }
+      .cta-form { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav class="nav">
+  <a href="#" class="nav-logo">Киптенко&thinsp;<span>●</span>&thinsp;Английский</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">Обо мне</a></li>
+    <li><a href="#method">Мой метод</a></li>
+    <li><a href="#courses">Курсы</a></li>
+    <li><a href="#coaching">Уроки</a></li>
+    <li><a href="#reviews">Отзывы</a></li>
+    <li><a href="#cta">Записаться</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Открыть меню">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</nav>
+
+<!-- ═══════════ HERO + STATS ═══════════ -->
+<div class="hero-viewport">
+<section class="hero" id="heroSection">
+  <div class="hero-parallax-bg" id="heroBg"></div>
+  <div class="hero-left">
+    <div class="hero-title">Английский<span>— свободно</span></div>
+    <div class="hero-subtitle">с Валерием Киптенко</div>
+    <div class="hero-quote">
+      <span class="hero-quote-mark">"</span>
+      <div class="hero-quote-text">
+        Перестаньте зубрить!<br>
+        Думайте&thinsp;—&thinsp;и результат будет...<span class="hero-quote-close">"</span>
+      </div>
+    </div>
+    <div class="hero-badges">
+      <div class="hero-badge">
+        <div class="badge-arrow"></div>
+        <div class="badge-text">Авторская методика</div>
+      </div>
+      <div class="hero-badge">
+        <div class="badge-arrow"></div>
+        <div class="badge-text">Абсолютный результат</div>
+      </div>
+      <div class="hero-badge">
+        <div class="badge-arrow"></div>
+        <div class="badge-text">Более 1000 учеников по всему миру</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-photo-wrap">
+    <div class="hero-red-circle"></div>
+    <img src="person.png" alt="Валерий Киптенко" class="hero-person">
+  </div>
+</section>
+
+<!-- ═══════════ STATS BAR ═══════════ -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <div class="stat-number">30+</div>
+    <div class="stat-label">лет преподавания</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">1000+</div>
+    <div class="stat-label">обученных учеников</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">200</div>
+    <div class="stat-label">уроков в полном курсе</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">4</div>
+    <div class="stat-label">курса и формата обучения</div>
+  </div>
+</div>
+</div><!-- /hero-viewport -->
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<section class="section about-section" id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="section-header">
+        <div class="section-label">Преподаватель</div>
+        <h2 class="section-title">Обо мне</h2>
+      </div>
+      <p>Я — <strong>Валерий Иванович Киптенко</strong>, преподаватель английского языка с более чем <strong>30-летним опытом</strong>. Живу с семьёй в Петрозаводске, Карелия. Имею два высших гуманитарных образования.</p>
+      <p>В 1986 году, работая в Костомукше рядом с финскими специалистами, я начал преподавать английский и понял главное: <strong>все существующие программы обучения — бесполезны</strong>. Нас учат неправильно. Телега без колёс.</p>
+      <p>Более 20 лет я создавал и оттачивал собственный метод на тысячах учеников. Результат — <strong>Психолингвистический Сравнительно-Логический Практикум</strong>. Метод не имеет аналогов: его практическая составляющая составляет половину всего учебного материала.</p>
+      <p>Ни один ученик, прошедший мой полный курс, <strong>не ушёл без результата</strong>. Обещаю это и вам.</p>
+      <div class="about-principles">
+        <div class="principle">
+          <h4>Нет неспособных</h4>
+          <p>Неспособные ученики бывают только у бездарных учителей. Мой метод работает для каждого.</p>
+        </div>
+        <div class="principle">
+          <h4>Практика — всё</h4>
+          <p>Мы не зубрим и даже не учим. Но нужное знаем. Правильно организованная практика решает всё.</p>
+        </div>
+        <div class="principle">
+          <h4>Психология помогает</h4>
+          <p>Психологические приёмы превращают сложное в простое и убирают страх перед языком навсегда.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ METHOD ═══════════ -->
+<section class="section method-section" id="method">
+  <div class="method-layout">
+    <div>
+      <div class="section-header">
+        <div class="section-label">Авторская система</div>
+        <h2 class="section-title">Мой метод</h2>
+      </div>
+      <div class="method-name">Психолингвистический&nbsp;Сравнительно-Логический&nbsp;Практикум</div>
+      <p class="section-desc">Единственный метод, где с первого урока и до финала одновременно работают пять ключевых принципов. Не просто теория — живая система, обеспечивающая абсолютный результат даже тем, кто годами «не мог» выучить английский.</p>
+      <div class="pillars" style="margin-top: 32px;">
+        <div class="pillar">
+          <div class="pillar-num">01</div>
+          <h4>Психология</h4>
+          <p>Убираем ложные установки: «трудный язык», «плохая память», «слишком много грамматики». Около 20 мифов, которые мешают вам говорить.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">02</div>
+          <h4>Лингвистика</h4>
+          <p>Английский — это ДРУГАЯ языковая система. Учимся составлять предложения по законам английского, а не подставлять слова вместо русских.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">03</div>
+          <h4>Сравнение</h4>
+          <p>Сопоставляем русский с английским, находим закономерности и примеры, которые делают грамматику понятной, а не пугающей.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">04</div>
+          <h4>Практикум</h4>
+          <p>Перевод с русского на английский — главный инструмент. Слова и правила оседают в памяти сами, через контекст, без зубрёжки.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ COURSES ═══════════ -->
+<section class="section courses-section" id="courses">
+  <div class="courses-header">
+    <div class="section-header" style="margin-bottom: 0;">
+      <div class="section-label">Онлайн-школа</div>
+      <h2 class="section-title" style="margin-bottom: 0;">Курсы</h2>
+    </div>
+  </div>
+
+  <div class="courses-grid">
+
+    <!-- БАЗОВЫЕ -->
+    <div class="course-card">
+      <img src="courses/base/base-courses.jpg" alt="Базовые курсы" class="course-img">
+      <div class="course-body">
+        <span class="course-tag">Начинающим</span>
+        <h3 class="course-title">Базовые мини-курсы</h3>
+        <p class="course-desc">Видео-уроки для тех, кто хочет окунуться в отдельные темы английского. Покажут, что «очень трудные» темы — не такие трудные, если подойти правильно.</p>
+        <ul class="course-list">
+          <li>Произношение и две буквенные системы</li>
+          <li>Слова как смысловые единицы</li>
+          <li>Времена глагола — просто и с примерами</li>
+          <li>Особенности составления предложения</li>
+        </ul>
+        <p class="course-note">Ознакомительный характер. Без упражнений. Стоимость засчитывается при покупке Полного курса.</p>
+        <a href="#cta" class="btn btn-outline btn-full">Записаться</a>
+      </div>
+    </div>
+
+    <!-- САМОСТОЯТЕЛЬНЫЙ -->
+    <div class="course-card">
+      <img src="courses/self/self-course.jpg" alt="Самостоятельный курс" class="course-img">
+      <div class="course-body">
+        <span class="course-tag">Продолжающим</span>
+        <h3 class="course-title">Самостоятельный курс</h3>
+        <p class="course-desc">Около 60 печатных уроков для тех, кто хочет глубже разобраться в языке. Вдумчивое чтение — и нужные выводы появятся сами.</p>
+        <ul class="course-list">
+          <li>~60 уроков из 200 полного курса</li>
+          <li>Части речи, предложения, глаголы be/get/have</li>
+          <li>Артикли, предлоги, местоимения</li>
+          <li>Времена: настоящее, прошедшее, будущее</li>
+          <li>Неправильные глаголы — 5 таблиц с логикой</li>
+        </ul>
+        <p class="course-note">Ознакомительный характер. Без упражнений. Стоимость засчитывается при покупке Полного курса.</p>
+        <a href="#cta" class="btn btn-outline btn-full">Записаться</a>
+      </div>
+    </div>
+
+    <!-- ПОЛНЫЙ -->
+    <div class="course-card featured">
+      <img src="courses/full/full-cource.jpg" alt="Полный курс" class="course-img">
+      <div class="course-body">
+        <span class="course-tag hot">★ Рекомендуем</span>
+        <h3 class="course-title">Полный курс</h3>
+        <p class="course-desc">200 уроков — единственный курс с упражнениями и чек-листами. Только здесь работает полный метод, обеспечивающий <strong>абсолютный результат</strong>.</p>
+        <ul class="course-list">
+          <li>200 уроков: от основ до продвинутых тем</li>
+          <li>2 видеоурока в месяц с комментарием автора</li>
+          <li>Упражнения: перевод с русского на английский</li>
+          <li>Чек-листы с ответами и пояснениями «Почему так?»</li>
+          <li>Последние 2 месяца — разговорная практика</li>
+        </ul>
+        <p class="course-note accent">✓ Полный курс за 12 месяцев. Абсолютный результат гарантирован.</p>
+        <a href="#cta" class="btn btn-red btn-full">Записаться на курс</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ COACHING ═══════════ -->
+<section class="coaching-section" id="coaching">
+  <div class="coaching-layout">
+    <div>
+      <div class="section-header">
+        <div class="section-label" style="color: rgba(232,25,44,0.85);">Персональный формат</div>
+        <h2 class="section-title">Уроки с преподавателем</h2>
+        <p class="section-desc">Для тех, кому нужен прямой контакт с автором метода: разобрать сложные моменты, получить ответы на любые вопросы и пройти курс в индивидуальном темпе.</p>
+      </div>
+      <ul class="coaching-list">
+        <li>Прямой контакт с Валерием Киптенко или его представителями</li>
+        <li>Устные консультации с яркими примерами — ответ на любой вопрос</li>
+        <li>Групповые вебинары при наборе от 5 заинтересованных человек</li>
+        <li>Индивидуальные уроки в удобном для вас темпе</li>
+        <li>Занятия в малых группах (формат и стоимость — индивидуально)</li>
+        <li>Программа строится под ваш запрос, интересы и уровень</li>
+      </ul>
+      <div class="coaching-note">
+        Стоимость и формат индивидуальных уроков и малых групп оговариваются отдельно. Свяжитесь с нами — расскажем подробности и подберём подходящий вариант.
+      </div>
+      <div class="coaching-formats">
+        <div class="format-card">
+          <h4>Индивидуально</h4>
+          <p>Один на один с преподавателем. Максимальная персонализация.</p>
+        </div>
+        <div class="format-card">
+          <h4>Малая группа</h4>
+          <p>До 5 человек. Живое общение и динамика группы.</p>
+        </div>
+        <div class="format-card">
+          <h4>Вебинар</h4>
+          <p>Групповой формат онлайн. Вопросы и ответы в прямом эфире.</p>
+        </div>
+        <div class="format-card">
+          <h4>Консультация</h4>
+          <p>Разобрать конкретный вопрос или тему быстро и точно.</p>
+        </div>
+      </div>
+      <a href="#cta" class="btn btn-red" style="margin-top: 36px; display: inline-block;">Записаться на урок</a>
+    </div>
+    <div>
+      <img src="individual coahing/individual-coach.jpg" alt="Уроки с преподавателем" class="coaching-img">
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ REVIEWS ═══════════ -->
+<section class="section reviews-section" id="reviews">
+  <div class="reviews-header">
+    <div class="section-header" style="margin-bottom: 0;">
+      <div class="section-label">Ученики говорят</div>
+      <h2 class="section-title" style="margin-bottom: 0;">Отзывы</h2>
+    </div>
+  </div>
+  <div class="reviews-grid">
+
+    <div class="review-card">
+      <div class="review-quote-icon">"</div>
+      <p class="review-text">«Я прошла весь курс у Валерия Ивановича. Это было настолько интересно, что даже будучи беременной своим долгожданным первым ребёнком, я не прекращала занятия. Уроки нисколько не обременительны — благодаря их психологической составляющей они притягивают так, что выполнять их очень хочется!»</p>
+      <div class="review-author">
+        <div class="review-avatar">В</div>
+        <div>
+          <div class="review-name">Валентина Трошева</div>
+          <div class="review-meta">29 лет, инженер · Петрозаводск, Карелия</div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-quote-icon">"</div>
+      <p class="review-text">«Полное отсутствие зубрёжки и результативность ощущается в каждой прочитанной строчке. Глубокие знания Валерия Ивановича, его неординарное мышление и творческий подход — всё работает на результат. При первом знакомстве я не очень поверила его обещаниям. Уже первые уроки убедительно это подтвердили.»</p>
+      <div class="review-author">
+        <div class="review-avatar">М</div>
+        <div>
+          <div class="review-name">Марина К.</div>
+          <div class="review-meta">Ученица онлайн-школы, 2023</div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-quote-icon">"</div>
+      <p class="review-text">«Его практический подход — это образец того, как нужно заниматься английским. Поэтому всем советую пройти этот увлекательный путь к успеху с Валерием Ивановичем. Английский перестал быть страшным — теперь это просто другой способ мышления, который мне доступен.»</p>
+      <div class="review-author">
+        <div class="review-avatar">А</div>
+        <div>
+          <div class="review-name">Александр Д.</div>
+          <div class="review-meta">Слушатель Полного курса</div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ CTA / SUBSCRIBE ═══════════ -->
+<section class="cta-section" id="cta">
+  <h2>Начните говорить по-английски<br>уже сегодня</h2>
+  <p>Оставьте имя и email — и я расскажу, с чего начать именно вам. Никакого спама: только полезные материалы и информация о курсах.</p>
+  <form class="cta-form" onsubmit="return false;">
+    <input type="text" class="cta-input" placeholder="Ваше имя">
+    <input type="email" class="cta-input" placeholder="Email">
+    <input type="tel" class="cta-input" placeholder="Телефон">
+    <button class="cta-btn">Записаться</button>
+  </form>
+  <p class="cta-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных</p>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="footer-brand">
+    <div class="footer-logo">Киптенко&thinsp;<span>●</span>&thinsp;Английский</div>
+    <p class="footer-tagline">Онлайн-школа английского языка Валерия Ивановича Киптенко. Петрозаводск, Карелия.</p>
+  </div>
+  <div class="footer-col">
+    <h5>Навигация</h5>
+    <a href="#about">Обо мне</a>
+    <a href="#method">Мой метод</a>
+    <a href="#courses">Курсы</a>
+    <a href="#coaching">Уроки с преподавателем</a>
+    <a href="#reviews">Отзывы</a>
+  </div>
+  <div class="footer-col">
+    <h5>Курсы</h5>
+    <a href="#courses">Базовые мини-курсы</a>
+    <a href="#courses">Самостоятельный курс</a>
+    <a href="#courses">Полный курс</a>
+    <a href="#coaching">Индивидуальные уроки</a>
+  </div>
+  <div class="footer-col">
+    <h5>Контакты</h5>
+    <p>г. Петрозаводск, Карелия</p>
+    <a href="https://vk.com/topic-222625487_49554522" target="_blank" rel="noopener">ВКонтакте — отзывы учеников</a>
+  </div>
+  <div class="footer-copy">© 2026 Валерий Киптенко</div>
+</footer>
+
+<script>
+  /* ── Parallax ── */
+  const heroBg     = document.getElementById('heroBg');
+  const heroSection = document.getElementById('heroSection');
+
+  function onScroll() {
+    const heroBottom = heroSection.offsetTop + heroSection.offsetHeight;
+    if (window.scrollY < heroBottom) {
+      heroBg.style.transform = 'translateY(' + (window.scrollY * 0.35) + 'px)';
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ── Burger ── */
+  const toggle = document.getElementById('navToggle');
+  const links  = document.getElementById('navLinks');
+
+  toggle.addEventListener('click', () => {
+    const open = links.classList.toggle('open');
+    toggle.classList.toggle('active', open);
+    toggle.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  });
+
+  links.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      links.classList.remove('open');
+      toggle.classList.remove('active');
+      toggle.setAttribute('aria-label', 'Открыть меню');
+    });
+  });
+</script>
+</body>
+</html>
